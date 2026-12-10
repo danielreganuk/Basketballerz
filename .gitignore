@@ -1,0 +1,30 @@
+# Godot 4+
+.godot/
+.nostrip/
+*.translation
+
+# Exports
+export/
+build/
+*.apk
+*.aab
+*.exe
+*.pck
+*.dmg
+
+# Credentials / local config
+export_credentials.cfg
+export_presets.cfg.local
+.env
+
+# Mono / C# (if ever used)
+.mono/
+data_*/
+mono_crash.*.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp

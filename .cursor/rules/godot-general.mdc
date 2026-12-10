@@ -1,0 +1,24 @@
+---
+description: Core Godot 4 / GDScript conventions for the Basketballerz project
+alwaysApply: true
+---
+
+# Godot project rules (see CLAUDE.md for full detail)
+
+- Engine: Godot 4.4+, GDScript only. **Never use Godot 3 syntax** (`export var`, `onready var`, `yield`, `KinematicBody2D`, string-based `connect`). Use `@export`, `@onready`, `await`, `CharacterBody2D`, `signal.connect(callable)`.
+- Do not invent API. If unsure a method exists in 4.x, say so or check https://docs.godotengine.org/en/stable/.
+- Do not hand-edit `.tscn`/`.tres` for structural changes, and never alter `uid://` values. Tell the user the exact editor steps instead. Never touch `.godot/`.
+- Prefer the smallest change. Read the existing script/scene first and match its style.
+- Ask before adding autoloads, plugins, or new top-level folders.
+- Never claim a scene works without running it; if Godot isn't available, say it is unverified.
+
+## Layout
+`scenes/{actors,ui,levels}`, `scripts/{autoload,components,resources}`, `resources/` (.tres), `assets/{art,audio,fonts}`, `tests/` (GUT), `addons/` (third-party only).
+
+## Architecture
+- Scenes are reusable units that run standalone; no assumptions about the parent.
+- **Call down, signal up.** Children emit signals; parents wire them. No `get_parent()` chains.
+- Composition (component child nodes) over inheritance; depth ≤ 2.
+- Game data in custom `Resource` classes saved as `.tres`; `.duplicate()` before per-instance mutation.
+- Autoloads only for global services (EventBus, GameState, AudioManager, SceneManager, Settings). EventBus holds typed signals only.
+- Keep game rules (score, clock, stats) in testable non-visual scripts; visuals react to signals.

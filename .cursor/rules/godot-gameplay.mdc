@@ -1,0 +1,17 @@
+---
+description: Physics, input, performance and game-loop practices
+globs: ["scripts/**/*.gd", "scenes/**/*.tscn"]
+alwaysApply: false
+---
+
+# Gameplay, physics, input, performance
+
+- Physics/movement in `_physics_process(delta)`; visuals/UI in `_process(delta)`. Always scale by `delta`; no frame-rate-dependent logic.
+- `CharacterBody2D/3D` for controlled actors (`velocity` + `move_and_slide()`); `RigidBody` for the ball: use forces/impulses or `_integrate_forces`, never set `position` directly; `Area` for hoops/zones/triggers.
+- Use named physics layers/masks (defined in `project.godot` `[layer_names]`). Document any new layer there. Don't leave everything on layer 1/mask 1.
+- Input via Input Map actions only (`Input.get_vector`, `Input.is_action_pressed(&"shoot")`); never hard-code keycodes. Discrete events in `_unhandled_input`. Support gamepad and keyboard.
+- Use groups for loose categories (`"players"`, `"hoops"`). Cache lookups.
+- Pausing: `get_tree().paused`; set `process_mode` explicitly on menus (`ALWAYS`) vs gameplay (`PAUSABLE`).
+- Don't allocate in hot loops; pool frequently spawned nodes (effects, popups). `set_process(false)` on idle nodes. Prefer signals/timers over polling.
+- `preload()` for constant paths; `ResourceLoader.load_threaded_request()` for big scenes. Profile before optimizing.
+- Game feel (jump arc, shot power, friction): expose as `@export` / Resource tuning values, don't bury in code.

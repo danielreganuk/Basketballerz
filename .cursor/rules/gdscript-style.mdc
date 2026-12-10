@@ -1,0 +1,20 @@
+---
+description: GDScript style, typing, and naming rules
+globs: ["**/*.gd"]
+alwaysApply: false
+---
+
+# GDScript style
+
+- **Static typing everywhere**: typed variables, parameters and return types (`func shoot(power: float) -> void:`). Use `:=` only when the type is obvious. Typed arrays/dicts (`Array[Player]`, `Dictionary[String, int]`).
+- Tabs, max 100 columns, two blank lines between functions.
+- Naming: files `snake_case.gd`; `class_name` PascalCase; funcs/vars `snake_case`; private `_leading`; constants/enum values `CONSTANT_CASE`; enum names PascalCase; signals `snake_case` **past tense** (`scored`, `ball_picked_up`); bools `is_/has_/can_`; callbacks `_on_<node>_<signal>`.
+- Script order: `@tool`, `class_name`, `extends`, `##` doc, signals, enums, constants, `@export`, public vars, private vars, `@onready`, built-in callbacks (`_init`, `_ready`, `_process`, `_physics_process`), public methods, private methods, signal callbacks.
+- `##` docs for public API; `#` comments only for non-obvious *why*; no commented-out code, no leftover `print()`.
+- Designer-tunable values are `@export` (with `@export_range`/`@export_group`). No magic numbers.
+- Typed node refs: `@onready var sprite: Sprite2D = %Sprite` (prefer unique `%Names`). Cache; never `get_node`/`find_child` per frame.
+- Signals: `signal scored(team: int, points: int)`; connect with `button.pressed.connect(_on_button_pressed)`; emit with `scored.emit(team, points)`.
+- Use `await` for async flow, `create_tween()` for property animation, Timer for delays. Never busy-wait.
+- `assert()` for invariants, `push_error()`/`push_warning()` for recoverable issues. `is_instance_valid()` before using possibly-freed nodes; `queue_free()` not `free()`.
+- Prefer `StringName` (`&"shoot"`) for input actions and hot-path names.
+- Use `match` + `enum State` for state machines, not stacks of booleans.

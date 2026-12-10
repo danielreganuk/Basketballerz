@@ -1,0 +1,13 @@
+---
+description: Testing conventions (GUT) for GDScript
+globs: ["tests/**/*.gd"]
+alwaysApply: false
+---
+
+# Testing
+
+- Framework: GUT in `addons/gut`. Run: `godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests -gexit`.
+- Files `tests/<mirrors scripts path>/test_<subject>.gd`, `extends GutTest`; functions `test_<behavior>_<expected>()`.
+- Test pure logic (scoring, clock, stat math, state transitions) headlessly; pass dependencies in rather than using autoloads inside logic.
+- Use `add_child_autofree()` / `autofree()` for nodes; use `watch_signals(obj)` + `assert_signal_emitted`.
+- Gameplay feel and scene wiring are verified by running the game; say explicitly when something was not run.

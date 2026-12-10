@@ -1,0 +1,15 @@
+---
+description: Rules for editing scenes, resources, assets, and UI
+globs: ["**/*.tscn", "**/*.tres", "**/*.godot", "**/*.import"]
+alwaysApply: false
+---
+
+# Scenes, resources, project config
+
+- Text-edit `.tscn`/`.tres` only for small, safe changes (property values, script path). Never modify `uid://` ids, `load_steps`, or `[sub_resource]`/`[ext_resource]` ids casually; these corrupt easily. For structural changes, give the user editor instructions.
+- Attach scripts to the root node of a scene; one primary script per scene. Prefer scene instancing over duplicating nodes.
+- Custom data = `class_name X extends Resource` with typed `@export` fields; instances saved as `.tres` in `resources/`. Resources are shared: `.duplicate()` before mutating per instance.
+- Keep `project.godot` edits minimal (input map, autoloads, layers, display). Autoload names are PascalCase.
+- Commit `.import` and `.uid` files; never `.godot/`.
+- Pixel art: Nearest filter, no mipmaps. SFX = WAV, music = OGG.
+- UI: `Control` + containers + anchors (no absolute positions); shared `Theme` resource; UI binds to signals/state, not directly to gameplay nodes. User-facing strings via `tr()`.

@@ -1,0 +1,21 @@
+* text=auto eol=lf
+
+*.gd text
+*.tscn text
+*.tres text
+*.godot text
+*.cfg text
+*.import text
+*.md text
+
+# Binary assets (use Git LFS if the repo grows large)
+*.png binary
+*.jpg binary
+*.svg text
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.glb binary
+*.blend binary
